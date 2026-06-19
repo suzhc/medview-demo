@@ -1,0 +1,210 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background: #0b0b0d;
+  color: #e6e6e6;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #222;
+  background: #141417;
+  flex: 0 0 auto;
+}
+
+.topbar h1 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.topbar .meta {
+  font-size: 13px;
+  color: #9a9aa0;
+}
+
+.folder-picker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  background: #2b6cff;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+.folder-picker:hover {
+  background: #3b78ff;
+}
+.folder-picker.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+
+.placeholder {
+  margin: auto;
+  color: #6b6b72;
+  font-size: 14px;
+}
+
+/* 单个 viewport 撑满舞台。Cornerstone 会在这个 div 里放 canvas。 */
+.viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 浏览视图容器：相对定位，作为四角标注浮层的锚点。 */
+.stack-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 四角影像信息标注 */
+.corner-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.corner {
+  position: absolute;
+  padding: 8px 10px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #d6f0ff;
+  text-shadow: 0 0 3px #000, 0 0 3px #000;
+}
+.corner.top-left {
+  top: 0;
+  left: 0;
+}
+.corner.top-right {
+  top: 0;
+  right: 0;
+  text-align: right;
+}
+.corner.bottom-left {
+  bottom: 0;
+  left: 0;
+}
+.corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  text-align: right;
+}
+
+/* 视图切换按钮组 */
+.toolbar {
+  display: inline-flex;
+  gap: 2px;
+  background: #1e1e22;
+  border-radius: 6px;
+  padding: 2px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #cfcfd4;
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mode-btn:hover {
+  background: #2a2a30;
+}
+.mode-btn.is-active {
+  background: #2b6cff;
+  color: #fff;
+}
+
+/* MPR：三视图等分 */
+.mpr-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.mpr-cell {
+  position: relative;
+}
+.mpr-cell::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 12px;
+  color: #8a8a90;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3D 视图容器 + preset 工具条 */
+.volume-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.preset-bar {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: #141417;
+  border-bottom: 1px solid #222;
+  flex: 0 0 auto;
+}
+.preset-btn {
+  border: 1px solid #34343a;
+  background: #1e1e22;
+  color: #cfcfd4;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.preset-btn:hover {
+  border-color: #4a4a52;
+}
+.preset-btn.is-active {
+  background: #2b6cff;
+  border-color: #2b6cff;
+  color: #fff;
+}
+
+/* 加载/错误浮层 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #d6d6da;
+  font-size: 14px;
+  z-index: 2;
+}
